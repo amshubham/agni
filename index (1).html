@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(45deg,#ff4e8a,#ff9a9e);
+  color:white;
+}
+
+/* common center */
+.center{
+  text-align:center;
+}
+
+/* hidden */
+.hidden{
+  display:none;
+}
+
+/* input */
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  margin:10px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  margin:5px;
+  font-weight:bold;
+}
+
+/* proposal */
+.no{
+  position:absolute;
+  background:black;
+  color:white;
+}
+
+.yes{
+  background:white;
+  color:#ff4e8a;
+}
+
+/* message */
+.message{
+  margin-top:20px;
+  font-size:22px;
+  animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+/* fireworks */
+.fire{
+  position:absolute;
+  font-size:30px;
+  animation:boom 1s ease forwards;
+}
+
+@keyframes boom{
+  from{transform:translateY(0) scale(0);}
+  to{transform:translateY(-200px) scale(2); opacity:0;}
+}
+
+/* ring */
+.ring{
+  font-size:60px;
+  animation:drop 1s ease forwards;
+}
+
+@keyframes drop{
+  from{transform:translateY(-200px);}
+  to{transform:translateY(0);}
+}
+
+/* mini game heart */
+.heart{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+<div class="center" id="login">
+  <h1>Enter Love Password 🔐</h1>
+  <input type="password" id="pass" placeholder="Enter password">
+  <br>
+  <button onclick="checkPass()">Open ❤️</button>
+</div>
+
+<!-- PROPOSAL PAGE -->
+<div class="center hidden" id="proposal">
+  <h1>Will You Be Mine Forever? ❤️</h1>
+  <p>I love you more than anything 💕</p>
+
+  <button class="yes" onclick="sayYes()">Yes 💍</button>
+  <button class="no" onmouseover="runAway()">No 😜</button>
+
+  <div id="result" class="message hidden"></div>
+</div>
+
+<!-- MINI GAME -->
+<div class="center hidden" id="game">
+  <h1>Catch My Love 💖</h1>
+  <p>Catch 5 hearts to win!</p>
+  <h2 id="score">0 / 5</h2>
+</div>
+
+<script>
+
+/* PASSWORD */
+function checkPass(){
+  const p = document.getElementById("pass").value.toLowerCase();
+  if(p === "yagni"){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("proposal").classList.remove("hidden");
+  } else {
+    alert("Wrong password 😢");
+  }
+}
+
+/* NO BUTTON RUN */
+function runAway(){
+  const btn = document.querySelector('.no');
+  const x = Math.random()*300-150;
+  const y = Math.random()*200-100;
+  btn.style.transform = `translate(${x}px,${y}px)`;
+}
+
+/* YES */
+function sayYes(){
+  const res = document.getElementById("result");
+  res.innerHTML = "You are mine forever ❤️";
+  res.classList.remove("hidden");
+
+  /* ring */
+  const ring = document.createElement("div");
+  ring.innerHTML = "💍";
+  ring.className = "ring";
+  res.appendChild(ring);
+
+  /* fireworks */
+  for(let i=0;i<10;i++){
+    const fire = document.createElement("div");
+    fire.innerHTML = "🎆";
+    fire.className = "fire";
+    fire.style.left = Math.random()*100+"vw";
+    fire.style.top = Math.random()*100+"vh";
+    document.body.appendChild(fire);
+    setTimeout(()=>fire.remove(),1000);
+  }
+
+  /* after 3 sec start game */
+  setTimeout(startGame,3000);
+}
+
+/* MINI GAME */
+let count = 0;
+function startGame(){
+  document.getElementById("proposal").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  spawnHeart();
+}
+
+function spawnHeart(){
+  const heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.className = "heart";
+  heart.style.left = Math.random()*90+"vw";
+  heart.style.top = Math.random()*80+"vh";
+  document.body.appendChild(heart);
+
+  heart.onclick = () => {
+    heart.remove();
+    count++;
+    document.getElementById("score").innerText = count+" / 5";
+    if(count < 5){
+      spawnHeart();
+    } else {
+      winGame();
+    }
+  }
+}
+
+function winGame(){
+  const g = document.getElementById("game");
+  g.innerHTML = "<h1>🎉 You Win My Heart Forever ❤️</h1>";
+}
+
+</script>
+
+</body>
+</html>
